@@ -110,6 +110,8 @@ public final class WorkerApplication extends Application<WorkerConfiguration>
     {
         LOG.info("Worker initializing.");
 
+        ServerFactoryFunctions.bindAdminConnectorsToAllInterfacesByDefault(workerConfiguration.getServerFactory());
+
         ResponseCache.setDefault(new JobStatusResponseCache());
         BootstrapConfiguration bootstrap = new SystemBootstrapConfiguration();
         Cipher cipher = ModuleLoader.getService(CipherProvider.class, NullCipherProvider.class).getCipher(bootstrap);
